@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0c29">
+<title>Вход по билету</title>
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/css/common.css">
+<style>
+  body { min-height: 100vh; min-height: 100dvh; }
+  .wrap {
+    position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center;
+    padding: max(28px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left));
+  }
+  .view { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; max-width: 440px; animation: fadein .4s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  .badge-ico { width: 96px; height: 96px; border-radius: 30px; display: grid; place-items: center; background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.05)); border: 1px solid var(--border); animation: pulse 3s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); box-shadow: 0 10px 40px rgba(124,92,255,.45); } 50% { transform: scale(1.06); box-shadow: 0 14px 56px rgba(0,198,255,.55); } }
+  h1 { font-size: 30px; font-weight: 800; line-height: 1.15; }
+  .sub { color: var(--muted); font-size: 16px; line-height: 1.4; }
+  .view .btn { width: 100%; padding: 18px; font-size: 18px; border-radius: 18px; }
+
+  .viewer { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 62dvh; border-radius: 28px; overflow: hidden; background: #000; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .viewer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame { position: absolute; left: 10%; right: 10%; top: 32%; bottom: 32%; pointer-events: none; }
+  .frame i { position: absolute; width: 28px; height: 28px; border: 4px solid #fff; border-radius: 6px; }
+  .frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+  .frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+  .frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+  .frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+  .laser { position: absolute; left: 4%; right: 4%; height: 3px; background: linear-gradient(90deg, transparent, #ff5c7a, transparent); box-shadow: 0 0 14px #ff5c7a; animation: laser 2s ease-in-out infinite alternate; }
+  @keyframes laser { from { top: 4%; } to { top: 94%; } }
+
+  .circle { width: 130px; height: 130px; border-radius: 50%; display: grid; place-items: center; animation: pop .6s cubic-bezier(.2, 1.6, .4, 1); }
+  .circle.ok { background: radial-gradient(circle, rgba(46,229,157,.35), rgba(46,229,157,.08)); border: 2px solid var(--ok); box-shadow: 0 0 60px rgba(46,229,157,.6); }
+  .circle.err { background: radial-gradient(circle, rgba(255,92,122,.35), rgba(255,92,122,.08)); border: 2px solid var(--err); box-shadow: 0 0 60px rgba(255,92,122,.6); }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 4px solid rgba(255,255,255,.2); border-top-color: #fff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="wrap">
+
+  <!-- загрузка -->
+  <div class="view" id="v-load"><div class="spinner"></div></div>
+
+  <!-- ссылка устарела -->
+  <div class="view" id="v-invalid" hidden>
+    <div class="circle err"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ff5c7a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <h1>Ссылка устарела</h1>
+    <p class="sub">Отсканируйте QR-код на домофоне ещё раз.</p>
+  </div>
+
+  <!-- главная -->
+  <div class="view" id="v-home" hidden>
+    <div class="badge-ico"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M7 8v8M11 8v8M15 8v8M18 8v8"/></svg></div>
+    <h1 class="shimmer">Вход по билету</h1>
+    <p class="sub">Нажмите кнопку и покажите штрихкод билета камере телефона</p>
+    <button class="btn primary" id="btnStart">Отсканировать билет</button>
+  </div>
+
+  <!-- сканер -->
+  <div class="view" id="v-scan" hidden>
+    <div class="viewer">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="frame"><i></i><i></i><i></i><i></i></div>
+      <div class="laser"></div>
+    </div>
+    <p class="sub">Наведите камеру на штрихкод билета</p>
+    <button class="btn" id="btnStop">Отмена</button>
+  </div>
+
+  <!-- проверка -->
+  <div class="view" id="v-check" hidden>
+    <div class="spinner"></div>
+    <h1>Проверяем билет…</h1>
+  </div>
+
+  <!-- результат -->
+  <div class="view" id="v-result" hidden>
+    <div class="circle" id="resCircle"></div>
+    <h1 id="resTitle"></h1>
+    <p class="sub" id="resSub"></p>
+    <button class="btn" id="btnRetry" hidden>Попробовать снова</button>
+  </div>
+</div>
+
+<script src="/vendor/zxing/index.min.js"></script>
+<script src="/js/scan.js"></script>
+</body>
+</html>

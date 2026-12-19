@@ -1,0 +1,74 @@
+{
+  "name": "domofon",
+  "version": "2.1.0",
+  "description": "Домофон: киоск, панель администратора, видеосвязь, билеты со штрихкодом, NFC-карты",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "app": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@zxing/library": "^0.21.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsbarcode": "^3.11.6",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1",
+    "socket.io": "^4.7.5"
+  },
+  "author": "Domofon",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.domofon.app",
+    "productName": "Domofon",
+    "copyright": "Domofon",
+    "compression": "maximum",
+    "electronLanguages": [
+      "ru",
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server.js",
+      "public/**/*",
+      "build-resources/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build-resources/bin",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-resources/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "Domofon-portable-${version}.exe"
+    }
+  }
+}

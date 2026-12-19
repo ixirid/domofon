@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme-auto>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0f1a">
+<title>Домофон — панель администратора</title>
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/common.css">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- значки -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10.5" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10.5" rx="3"/><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M7 8v8M11 8v8M15 8v8M18 8v8"/></symbol>
+    <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 0 1 0 7M9.5 6a10 10 0 0 1 0 12M13 3.5a13.5 13.5 0 0 1 0 17"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.5-1.9-.3-1 .4-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="14.5" cy="12.5" r=".8"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+    <symbol id="i-cmd" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-snap" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ВХОД -->
+<div class="login" id="login">
+  <form class="login-card glass" id="loginForm">
+    <div class="logo big"><svg class="ic"><use href="#i-lock"/></svg></div>
+    <h1>Домофон</h1>
+    <p>Введите пароль администратора</p>
+    <input class="field" id="pw" type="password" placeholder="Пароль" autocomplete="current-password" autofocus>
+    <div class="err-text" id="loginErr"></div>
+    <button class="btn primary wide" type="submit">Войти</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><svg class="ic"><use href="#i-lock"/></svg></div>
+      <div><h1>Домофон</h1><span>Панель администратора</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chipConn"><i></i><b>Нет связи</b></span>
+      <span class="chip" id="chipKiosk"><i></i><b>Киоск</b></span>
+      <span class="chip" id="chipDoor"><i></i><b>Дверь</b></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn sm" id="btnConnect" data-open="connectModal" title="Адрес и QR-код для планшета"><svg class="ic"><use href="#i-qr"/></svg><span class="hide-s">Подключить киоск</span></button>
+      <button class="btn sm icon" id="btnSettings" data-open="settingsModal" title="Настройки" aria-label="Настройки"><svg class="ic"><use href="#i-gear"/></svg></button>
+      <button class="btn sm icon" id="btnMore" data-menu="moreMenu" aria-haspopup="menu" aria-expanded="false" title="Ещё" aria-label="Ещё"><svg class="ic fill"><use href="#i-more"/></svg></button>
+    </div>
+  </header>
+
+  <!-- всплывающее меню «Ещё» -->
+  <div class="menu" id="moreMenu" role="menu" hidden>
+    <button role="menuitem" data-open="noticeModal"><svg class="ic"><use href="#i-msg"/></svg>Сообщение на экран<em id="noticeBadge" hidden>●</em></button>
+    <button role="menuitem" data-open="otpModal"><svg class="ic"><use href="#i-key"/></svg>Одноразовые коды<em id="otpCount" hidden>0</em></button>
+    <button role="menuitem" data-open="appModal" id="mnApp"><svg class="ic"><use href="#i-nfc"/></svg>Приложение для iPhone</button>
+    <button role="menuitem" id="mnCsv"><svg class="ic"><use href="#i-download"/></svg>Скачать журнал (CSV)</button>
+    <div class="menu-sep desk-only" hidden></div>
+    <button role="menuitem" class="desk-only" id="mnData" hidden><svg class="ic"><use href="#i-folder"/></svg>Открыть папку данных</button>
+    <button role="menuitem" class="desk-only" id="mnLogs" hidden><svg class="ic"><use href="#i-monitor"/></svg>Журнал сервера</button>
+    <div class="menu-sep"></div>
+    <button role="menuitem" id="btnLogout"><svg class="ic"><use href="#i-out"/></svg>Выйти</button>
+  </div>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat glass"><span class="si g"><svg class="ic"><use href="#i-unlock"/></svg></span><div><b id="stEntries">0</b><span>Входов сегодня</span></div></div>
+      <div class="stat glass"><span class="si r"><svg class="ic"><use href="#i-x"/></svg></span><div><b id="stDenied">0</b><span>Отказов сегодня</span></div></div>
+      <div class="stat glass"><span class="si v"><svg class="ic"><use href="#i-phone"/></svg></span><div><b id="stCalls">0</b><span>Вызовов сегодня</span></div></div>
+      <div class="stat glass"><span class="si b"><svg class="ic"><use href="#i-card"/></svg></span><div><b id="stActive">0</b><span>Активных пропусков</span></div></div>
+    </section>
+
+    <div class="grid">
+      <div class="col">
+        <!-- КАМЕРА -->
+        <section class="panel glass cam">
+          <div class="panel-h">
+            <h2>Камера у двери</h2>
+            <div class="row tight">
+              <button class="btn sm" id="btnSnap"><svg class="ic"><use href="#i-snap"/></svg>Снимок</button>
+              <button class="btn sm" id="btnSound"><svg class="ic"><use href="#i-vol"/></svg><span>Включить звук</span></button>
+              <button class="btn sm" id="btnFull"><svg class="ic"><use href="#i-expand"/></svg><span class="hide-s">На весь экран</span></button>
+            </div>
+          </div>
+          <div class="video-wrap" id="videoWrap">
+            <video id="remote" autoplay playsinline muted></video>
+            <div class="placeholder" id="camPh">
+              <svg class="ic xl"><use href="#i-video"/></svg>
+              <div id="camPhText">Камера выключена</div>
+            </div>
+            <div class="live" id="liveBadge" hidden><i></i>LIVE</div>
+            <div class="call-banner" id="callBanner" hidden>
+              <b id="callText">Входящий вызов с домофона</b>
+              <div class="btns">
+                <button class="btn sm primary" id="btnAnswer">Принять</button>
+                <button class="btn sm ok" id="btnCallOpen">Открыть дверь</button>
+                <button class="btn sm danger" id="btnCallEnd">Завершить</button>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="btnCamOn"><svg class="ic"><use href="#i-video"/></svg>Включить камеру</button>
+            <button class="btn" id="btnCamOff" hidden>Выключить камеру</button>
+          </div>
+        </section>
+
+        <!-- УПРАВЛЕНИЕ -->
+        <section class="panel glass ctl">
+          <h2>Управление дверью</h2>
+          <div class="big-actions">
+            <button class="btn ok" id="btnOpen"><svg class="ic lg"><use href="#i-unlock"/></svg>Открыть дверь</button>
+            <button class="btn danger" id="btnLock"><svg class="ic lg"><use href="#i-lock"/></svg><span id="lockText">Заблокировать дверь</span></button>
+          </div>
+          <div class="kbd-hint" id="kbdHint" hidden><kbd>O</kbd> открыть · <kbd>L</kbd> блокировка · <kbd>Пробел</kbd> принять звонок</div>
+
+          <h3>Звонки с домофона</h3>
+          <label class="switch"><input type="checkbox" id="callsOn" checked><span id="callsOnText">Посетитель может звонить администратору</span></label>
+          <div class="small-note">Если выключить, кнопка звонка на киоске станет недоступной, а на экране блокировки пропадёт совсем.</div>
+
+          <h3>Способ входа для посетителя</h3>
+          <div class="methods">
+            <button class="method" data-method="code"><span class="mi"><svg class="ic"><use href="#i-hash"/></svg></span><span>Код<small>4 цифры</small></span></button>
+            <button class="method" data-method="ticket"><span class="mi"><svg class="ic"><use href="#i-scan"/></svg></span><span>Билет<small>камера киоска</small></span></button>
+            <button class="method" data-method="nfc"><span class="mi"><svg class="ic"><use href="#i-nfc"/></svg></span><span>NFC-карта<small>считыватель iPhone</small></span></button>
+            <button class="method" data-method="qr"><span class="mi"><svg class="ic"><use href="#i-qr"/></svg></span><span>QR и телефон<small>билет с телефона</small></span></button>
+          </div>
+          <div class="reset-row">
+            <div class="small-note" id="reqNote">Способ не выбран: посетитель выбирает сам</div>
+            <button class="btn sm" id="reqNone">Сбросить выбор</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="sticky"><span>Не сбрасывать способ после входа</span></label>
+          <div class="small-note">Когда способ выбран, посетитель не может его сменить или выйти. Экран способа показывается даже при заблокированной двери.</div>
+
+          <h3>Быстрые действия</h3>
+          <div class="quick-actions">
+            <button class="btn" data-open="noticeModal"><svg class="ic"><use href="#i-msg"/></svg>Сообщение на экран<span class="dot" id="noticeDot" hidden></span></button>
+            <button class="btn" data-open="otpModal"><svg class="ic"><use href="#i-key"/></svg>Одноразовый код<span class="count" id="otpCount2" hidden>0</span></button>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <!-- ПРОПУСКА -->
+        <section class="panel glass passes">
+          <div class="panel-h">
+            <div class="tabs">
+              <button class="tab active" data-tab="ticket">Билеты <em id="cntT">0</em></button>
+              <button class="tab" data-tab="card">NFC-карты <em id="cntC">0</em></button>
+            </div>
+            <label class="search"><svg class="ic"><use href="#i-search"/></svg><input class="field" id="pSearch" placeholder="Поиск" aria-label="Поиск"></label>
+          </div>
+
+          <div class="enroll-banner" id="enrollBanner" hidden>
+            <span class="pulse"></span>
+            <div><b>Киоск ждёт билет</b><br><span class="muted">Покажите штрихкод или QR камере киоска. Номер появится в форме ниже.</span></div>
+            <button class="btn sm danger" type="button" id="enrollCancel">Отмена</button>
+          </div>
+
+          <form class="p-form t" id="tForm">
+            <div>
+              <label for="tNumber">Номер (штрихкод)</label>
+              <div class="num-wrap">
+                <input class="field mono" id="tNumber" placeholder="123456" maxlength="64" required>
+                <button class="btn sm" type="button" id="tGen" title="Сгенерировать номер">Случайный</button>
+                <button class="btn sm primary" type="button" id="tScan" title="Показать билет камере киоска">С киоска</button>
+              </div>
+            </div>
+            <div><label for="tName">Владелец / название</label><input class="field" id="tName" maxlength="60" placeholder="Иван Иванов"></div>
+            <div><label for="tMax">Лимит (0 = ∞)</label><input class="field" id="tMax" type="number" min="0" value="1"></div>
+            <div class="row tight"><button class="btn primary" type="submit" id="tSubmit">Добавить</button><button class="btn" type="button" id="tCancel" hidden>Отмена</button></div>
+          </form>
+
+          <div class="enroll-banner" id="cEnrollBanner" hidden>
+            <span class="pulse"></span>
+            <div><b>Ждём метку с телефона</b><br><span class="muted">В приложении нажмите «Добавить карту» и поднесите метку к iPhone. UID появится в форме ниже.</span></div>
+            <button class="btn sm danger" type="button" id="cEnrollCancel">Отмена</button>
+          </div>
+
+          <form class="p-form c" id="cForm" hidden>
+            <div><label for="cName">Имя карты</label><input class="field" id="cName" maxlength="60" placeholder="Иван, брелок" required></div>
+            <div><label for="cUid">Метка (UID), по желанию</label>
+              <div class="num-wrap"><input class="field mono" id="cUid" maxlength="29" placeholder="с приложения" autocomplete="off" spellcheck="false"><button class="btn sm primary" type="button" id="cScan" title="Считать метку приложением на iPhone">С телефона</button></div></div>
+            <div><label for="cMax">Лимит (0 = ∞)</label><input class="field" id="cMax" type="number" min="0" value="0"></div>
+            <div class="row tight"><button class="btn primary" type="submit" id="cSubmit">Добавить карту</button><button class="btn" type="button" id="cCancel" hidden>Отмена</button></div>
+          </form>
+
+          <div class="small-note" id="cAppNote" hidden>Метки читает приложение для iPhone. <button class="linklike" type="button" data-open="appModal">Подключить приложение</button></div>
+
+          <div class="tbl-wrap" id="tWrap">
+            <table>
+              <thead><tr><th>Номер</th><th>Владелец</th><th>Использований</th><th>Статус</th><th></th></tr></thead>
+              <tbody id="tBody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-wrap" id="cWrap" hidden>
+            <table>
+              <thead><tr><th>Имя</th><th>Использований</th><th>Последний вход</th><th>Статус</th><th></th></tr></thead>
+              <tbody id="cBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ЖУРНАЛ -->
+        <section class="panel glass logs">
+          <div class="panel-h"><h2>Журнал событий</h2><button class="btn sm" id="btnCsv"><svg class="ic"><use href="#i-download"/></svg>CSV</button></div>
+          <div class="log-list" id="logList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ═════════ ОКНА ═════════ -->
+
+<!-- подтверждение -->
+<div class="modal" id="confirmModal" hidden data-sticky>
+  <div class="modal-box sm" role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h2 id="confirmTitle">Подтвердите действие</h2>
+    <p class="lead" id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="btn" id="confirmCancel">Отмена</button>
+      <button class="btn danger" id="confirmOk">Подтвердить</button>
+    </div>
+  </div>
+</div>
+
+<!-- сообщение на экран -->
+<div class="modal" id="noticeModal" hidden>
+  <div class="modal-box" role="dialog" aria-labelledby="noticeTitle">
+    <div class="modal-h"><h2 id="noticeTitle">Сообщение на весь экран домофона</h2><button class="btn sm icon ghost" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <form id="noticeForm">
+      <input class="field" id="noticeText" maxlength="300" placeholder="Например: курьер, поднимитесь на 3 этаж" autocomplete="off">
+      <div class="quick" id="quickReplies"></div>
+      <div class="notice-opts">
+        <div>
+          <label for="noticeSec">Сколько показывать</label>
+          <select class="field" id="noticeSec">
+            <option value="5">5 секунд</option>
+            <option value="10">10 секунд</option>
+            <option value="15" selected>15 секунд</option>
+            <option value="30">30 секунд</option>
+            <option value="60">1 минуту</option>
+            <option value="300">5 минут</option>
+            <option value="0">Пока не уберу</option>
+            <option value="custom">Своё время…</option>
+          </select>
+        </div>
+        <div id="noticeCustomWrap" hidden>
+          <label for="noticeCustom">Секунд</label>
+          <input class="field" id="noticeCustom" type="number" min="1" max="86400" value="20">
+        </div>
+        <label class="switch"><input type="checkbox" id="noticeDismiss" checked><span>Можно закрыть с киоска</span></label>
+      </div>
+      <div class="row">
+        <button class="btn primary" type="submit">Показать на экране</button>
+        <button class="btn" type="button" id="saveReply" title="Добавить текст в быстрые ответы">В шаблоны</button>
+        <button class="btn danger" type="button" id="noticeClear" hidden>Убрать сообщение</button>
+      </div>
+    </form>
+    <div class="small-note" id="noticeNote"></div>
+  </div>
+</div>
+
+<!-- одноразовые коды -->
+<div class="modal" id="otpModal" hidden>
+  <div class="modal-box sm" role="dialog" aria-labelledby="otpTitle">
+    <div class="modal-h"><h2 id="otpTitle">Одноразовые коды</h2><button class="btn sm icon ghost" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <form class="inline" id="otpForm">
+      <input class="field" id="otpLabel" maxlength="40" placeholder="Кому (по желанию), например: курьер" autocomplete="off">
+      <button class="btn primary" type="submit">Создать код</button>
+    </form>
+    <div class="otp-list" id="otpList"></div>
+    <div class="small-note">Код из 4 цифр срабатывает один раз и сразу исчезает. Посетитель вводит его на киоске как обычный.</div>
+  </div>
+</div>
+
+<!-- подключить киоск -->
+<div class="modal" id="connectModal" hidden>
+  <div class="modal-box" role="dialog" aria-labelledby="connectTitle">
+    <div class="modal-h"><h2 id="connectTitle">Подключить киоск</h2><button class="btn sm icon ghost" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="lead">Откройте этот адрес в браузере планшета у двери и разрешите камеру и микрофон. Планшет и компьютер должны быть в одной сети.</p>
+    <div class="connect-grid">
+      <div class="qr-box" id="cnQr">…</div>
+      <div>
+        <div class="lbl">Адрес киоска</div>
+        <div class="copy-row"><input class="field" id="cnUrl" readonly><button class="btn" id="cnCopy"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+        <div class="small-note" id="cnNote"></div>
+        <div id="cnTunnel" class="tunnel-box" hidden>
+          <div class="lbl">Публичный https-адрес</div>
+          <div class="copy-row"><input class="field" id="cnPublic" readonly><button class="btn" id="cnPublicCopy"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="note-box" id="cnHttps" hidden>Адрес начинается с https и сертификат самоподписанный: при первом открытии браузер планшета покажет предупреждение. Нажмите «Дополнительно → Перейти на сайт». Чтобы предупреждения не было, включите публичный адрес в настройках программы.</div>
+    <div class="modal-actions"><button class="btn primary" data-close>Готово</button></div>
+  </div>
+</div>
+
+<!-- отпечаток пальца -->
+<div class="modal" id="bioModal" hidden>
+  <div class="modal-box sm" role="dialog" aria-labelledby="bioTitle" style="text-align:center">
+    <div class="modal-h"><h2 id="bioTitle">Отпечаток для карты «<span id="bioName"></span>»</h2><button class="btn sm icon ghost" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="lead">В приложении откройте «Скрытые» → «Привязать» и введите код. Затем подтвердите отпечатком на телефоне.</p>
+    <div class="bio-code mono" id="bioCode">······</div>
+    <div class="small-note" id="bioLeft"></div>
+    <div class="note-box" id="bioBound" hidden>Сейчас привязан отпечаток. <span id="bioBoundText"></span>. Новая привязка заменит прежнюю.</div>
+    <div class="small-note">iPhone не различает пальцы: войти сможет любой, чей отпечаток добавлен в телефон. Лимиты, срок и блокировка берутся от этой карты.</div>
+    <div class="modal-actions"><button class="btn danger sm" id="bioUnbind" type="button" hidden>Отвязать</button><button class="btn primary" data-close>Готово</button></div>
+  </div>
+</div>
+
+<!-- приложение для iPhone -->
+<div class="modal" id="appModal" hidden>
+  <div class="modal-box" role="dialog" aria-labelledby="appTitle">
+    <div class="modal-h"><h2 id="appTitle">Приложение для iPhone</h2><button class="btn sm icon ghost" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="lead">Приложение читает NFC-метки по нажатию: открывает дверь картой и добавляет новые карты прямо в этот список. iPhone и компьютер должны быть в одной сети.</p>
+    <div class="connect-grid">
+      <div class="qr-box" id="apQr">…</div>
+      <div class="small-note big"><b>Быстрое подключение</b><br>Наведите камеру iPhone на QR-код и откройте ссылку. Приложение запустится и заполнит адрес и ключ само.</div>
+    </div>
+    <div class="lbl">Адрес сервера</div>
+    <div class="copy-row"><input class="field" id="apUrl" readonly><button class="btn" id="apUrlCopy" type="button"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+    <div class="lbl">Ключ приложения</div>
+    <div class="copy-row"><input class="field" id="apKey" readonly><button class="btn" id="apKeyCopy" type="button"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+    <div class="note-box">Ключ даёт право открывать дверь и добавлять карты. Не показывайте его посторонним. Если телефон потерян, перевыпустите ключ: старый перестанет работать.</div>
+    <div class="modal-actions"><button class="btn danger sm" id="apRegen" type="button">Перевыпустить ключ</button><button class="btn primary" data-close>Готово</button></div>
+  </div>
+</div>
+
+<!-- НАСТРОЙКИ -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-box settings" role="dialog" aria-labelledby="setTitle">
+    <aside class="set-nav" role="tablist" aria-label="Разделы настроек">
+      <h2 id="setTitle">Настройки</h2>
+      <button role="tab" class="on" data-sec="appearance"><svg class="ic"><use href="#i-palette"/></svg>Оформление</button>
+      <button role="tab" data-sec="door"><svg class="ic"><use href="#i-door"/></svg>Дверь</button>
+      <button role="tab" data-sec="sounds"><svg class="ic"><use href="#i-bell"/></svg>Звуки и уведомления</button>
+      <button role="tab" data-sec="panel"><svg class="ic"><use href="#i-sliders"/></svg>Панель</button>
+      <button role="tab" data-sec="program" id="navProgram" hidden><svg class="ic"><use href="#i-monitor"/></svg>Программа</button>
+    </aside>
+
+    <div class="set-body">
+      <button class="btn sm icon ghost set-x" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
+
+      <!-- ОФОРМЛЕНИЕ -->
+      <section class="set-pane" data-pane="appearance">
+        <h3>Цветовая схема</h3>
+        <div class="presets" id="presetGrid"></div>
+        <div class="custom-box" id="customBox" hidden>
+          <label>Оттенок <output id="oHue"></output></label>
+          <input type="range" class="hue-range" min="0" max="360" step="1" data-pref="appearance.hue">
+          <label>Насыщенность <output></output></label>
+          <input type="range" min="12" max="70" step="1" data-pref="appearance.sat">
+        </div>
+
+        <h3>Фон</h3>
+        <div class="bg-grid" data-pref="appearance.bg" data-kind="seg">
+          <button data-v="aurora"><span class="bgp aurora"></span>Северное сияние</button>
+          <button data-v="mesh"><span class="bgp mesh"></span>Сетка цвета</button>
+          <button data-v="grid"><span class="bgp grid"></span>Линии</button>
+          <button data-v="flat"><span class="bgp flat"></span>Однотонный</button>
+        </div>
+
+        <h3>Вид</h3>
+        <div class="set-row"><span>Прозрачность панелей</span><div class="rng"><input type="range" min="0" max="100" step="1" data-pref="appearance.glass"><output></output></div></div>
+        <div class="set-row"><span>Скругление углов</span>
+          <div class="seg" data-pref="appearance.radius" data-kind="seg"><button data-v="small">Малое</button><button data-v="medium">Среднее</button><button data-v="large">Большое</button></div></div>
+        <div class="set-row"><span>Размер текста</span><div class="rng"><input type="range" min="85" max="125" step="5" data-pref="appearance.font"><output></output></div></div>
+        <div class="set-row"><span>Плотность</span>
+          <div class="seg" data-pref="appearance.density" data-kind="seg"><button data-v="compact">Компактно</button><button data-v="normal">Обычно</button><button data-v="roomy">Свободно</button></div></div>
+        <label class="switch"><input type="checkbox" data-pref="appearance.motion"><span>Живой фон и плавные переходы</span></label>
+        <label class="switch"><input type="checkbox" data-pref="appearance.kiosk"><span>Применять цвета и к экрану киоска</span></label>
+        <div class="set-foot"><button class="btn sm" id="appReset"><svg class="ic"><use href="#i-reset"/></svg>Сбросить оформление</button></div>
+      </section>
+
+      <!-- ДВЕРЬ -->
+      <section class="set-pane" data-pane="door" hidden>
+        <h3>Дверь</h3>
+        <form class="set-grid" id="setForm">
+          <div><label for="setCode">Код двери (4 цифры)</label><input class="field mono" id="setCode" inputmode="numeric" pattern="\d{4}" maxlength="4"></div>
+          <div><label for="setSec">Дверь открыта (сек)</label><input class="field" id="setSec" type="number" min="1" max="60"></div>
+          <button class="btn primary" type="submit">Сохранить</button>
+        </form>
+        <div class="small-note">Код вводит посетитель на киоске. Секунды — сколько реле держит дверь открытой после разрешения.</div>
+      </section>
+
+      <!-- ЗВУКИ -->
+      <section class="set-pane" data-pane="sounds" hidden>
+        <h3>Звонок</h3>
+        <label class="switch"><input type="checkbox" data-pref="sounds.ring"><span>Сигнал при входящем вызове</span></label>
+        <div class="set-row"><span>Мелодия</span>
+          <div class="inline-ctl"><select class="field" data-pref="sounds.tone"><option value="soft">Мягкий</option><option value="bell">Колокольчик</option><option value="digital">Цифровой</option><option value="chime">Перезвон</option></select>
+          <button class="btn sm" type="button" id="tonePlay">Проверить</button></div></div>
+        <div class="set-row"><span>Громкость</span><div class="rng"><input type="range" min="0" max="100" step="5" data-pref="sounds.volume"><output></output></div></div>
+        <label class="switch"><input type="checkbox" data-pref="sounds.beep"><span>Короткий сигнал, когда билет считан киоском</span></label>
+
+        <h3>Уведомления Windows и браузера</h3>
+        <label class="switch"><input type="checkbox" data-pref="notify.call"><span>Показывать уведомление о вызове</span></label>
+        <label class="switch"><input type="checkbox" data-pref="notify.denied"><span>Показывать уведомление об отказе во входе</span></label>
+        <div class="small-note" id="notifyNote">Уведомления нужны, когда окно панели свёрнуто или закрыто в трей.</div>
+      </section>
+
+      <!-- ПАНЕЛЬ -->
+      <section class="set-pane" data-pane="panel" hidden>
+        <h3>Поведение панели</h3>
+        <label class="switch"><input type="checkbox" data-pref="panel.confirmLock"><span>Спрашивать подтверждение перед блокировкой двери</span></label>
+        <label class="switch"><input type="checkbox" data-pref="panel.autoCamera"><span>Включать камеру при входящем вызове</span></label>
+        <label class="switch"><input type="checkbox" data-pref="panel.hotkeys"><span>Горячие клавиши: O — открыть, L — блокировка, Пробел — принять звонок</span></label>
+        <div class="set-foot"><button class="btn sm" id="panelReset"><svg class="ic"><use href="#i-reset"/></svg>Сбросить все настройки панели</button></div>
+      </section>
+
+      <!-- ПРОГРАММА (только в приложении для Windows) -->
+      <section class="set-pane" data-pane="program" hidden>
+        <h3>Папка данных</h3>
+        <div class="path-row"><code id="pDataDir"></code>
+          <button class="btn sm" id="pOpenDir" type="button">Открыть</button>
+          <button class="btn sm" id="pMoveDir" type="button">Перенести…</button></div>
+        <div class="small-note">Здесь хранятся база, настройки, сертификат, журналы и копии. При переносе данные копируются, старая папка остаётся нетронутой.</div>
+
+        <h3>Окно</h3>
+        <label class="switch"><input type="checkbox" id="pTray"><span>При закрытии сворачивать в трей (работа продолжается)</span></label>
+        <label class="switch"><input type="checkbox" id="pHidden"><span>Запускаться свёрнутой в трей</span></label>
+        <label class="switch"><input type="checkbox" id="pAuto"><span>Запускать вместе с Windows</span></label>
+
+        <h3>Публичный адрес</h3>
+        <label class="switch"><input type="checkbox" id="pTunnelAuto"><span>Включать при запуске</span></label>
+        <div class="tunnel-row"><span class="chip" id="pTunnelChip"><i></i><b>Выключен</b></span>
+          <input class="field" id="pTunnelUrl" readonly hidden>
+          <button class="btn sm" id="pTunnelCopy" hidden type="button"><svg class="ic"><use href="#i-copy"/></svg></button>
+          <button class="btn sm" id="pTunnelBtn" type="button">Включить</button></div>
+        <div class="small-note" id="pTunnelNote">Туннель Cloudflare даёт настоящий https-адрес без предупреждений браузера и работает из любой сети. Адрес меняется при каждом включении. Панель при этом доступна из интернета: используйте надёжный пароль и ключ киоска.</div>
+
+        <h3>Безопасность</h3>
+        <div class="set-grid one">
+          <div><label for="pPass">Пароль администратора</label>
+            <div class="copy-row"><input class="field" id="pPass" type="password" autocomplete="new-password" maxlength="100"><button class="btn" id="pPassShow" type="button" title="Показать">👁</button><button class="btn" id="pPassGen" type="button" title="Придумать"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+            <div class="ferr" data-err="adminPassword"></div></div>
+          <div><label for="pKey">Ключ киоска (необязательно)</label><input class="field mono" id="pKey" maxlength="100" placeholder="Только буквы, цифры и . _ ~ -" autocomplete="off"><div class="ferr" data-err="kioskKey"></div>
+            <div class="small-note">Если задан, киоск подключается по адресу с ?key=… Остальные устройства без ключа не пройдут.</div></div>
+        </div>
+
+        <h3>Сеть</h3>
+        <div class="set-grid">
+          <div><label for="pPort">Порт</label><input class="field" id="pPort" type="number" min="1024" max="65535"><div class="ferr" data-err="port"></div></div>
+          <div><label for="pHttps">Защита соединения</label><select class="field" id="pHttps"><option value="self">HTTPS, свой сертификат</option><option value="off">Без HTTPS (http)</option><option value="custom">HTTPS, файлы сертификата</option></select></div>
+        </div>
+        <div class="set-grid" id="pCertBox" hidden>
+          <div><label>Сертификат (.crt / .pem)</label><div class="copy-row"><input class="field" id="pCert" readonly><button class="btn" id="pCertPick" type="button">Выбрать</button></div><div class="ferr" data-err="sslCert"></div></div>
+          <div><label>Ключ (.key / .pem)</label><div class="copy-row"><input class="field" id="pKeyFile" readonly><button class="btn" id="pKeyPick" type="button">Выбрать</button></div><div class="ferr" data-err="sslKey"></div></div>
+        </div>
+        <details class="adv"><summary>Дополнительно</summary>
+          <div class="set-grid">
+            <div><label for="pNfc">Порт http для NFC (0 = выключен)</label><input class="field" id="pNfc" type="number" min="0" max="65535"><div class="ferr" data-err="nfcPort"></div></div>
+            <div><label for="pRelay">Адрес реле</label><input class="field" id="pRelay" placeholder="http://192.168.1.50/relay"><div class="ferr" data-err="relayUrl"></div></div>
+          </div>
+          <label class="switch"><input type="checkbox" id="pProxy"><span>Доверять заголовкам прокси (за Cloudflare или nginx)</span></label>
+        </details>
+
+        <h3>Резервные копии</h3>
+        <label class="switch"><input type="checkbox" id="pBkAuto"><span>Делать копию базы раз в день</span></label>
+        <div class="set-row"><span>Хранить копий</span><div class="rng"><input type="number" class="field num-sm" id="pBkKeep" min="1" max="60"></div></div>
+        <div class="ferr" data-err="backupKeep"></div>
+        <div class="row"><button class="btn sm" id="bkCreate" type="button">Создать копию сейчас</button><button class="btn sm" id="bkFile" type="button">Восстановить из файла…</button></div>
+        <div class="bk-list" id="bkList"></div>
+
+        <div class="prog-foot">
+          <div class="ferr" id="pGlobalErr"></div>
+          <div class="row">
+            <button class="btn primary" id="pSave" type="button">Сохранить и применить</button>
+            <button class="btn" id="pRestart" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Перезапустить сервер</button>
+            <button class="btn danger" id="pQuit" type="button">Выйти из программы</button>
+          </div>
+          <div class="small-note" id="pVer"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- журнал сервера -->
+<div class="modal" id="logModal" hidden>
+  <div class="modal-box">
+    <div class="modal-h"><h2>Журнал сервера</h2><button class="btn sm icon ghost" data-close aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <pre class="srv-log" id="srvLog"></pre>
+    <div class="modal-actions"><button class="btn" id="srvLogOpen">Показать файл</button><button class="btn primary" data-close>Закрыть</button></div>
+  </div>
+</div>
+
+<!-- ШТРИХКОД -->
+<div class="modal" id="bcModal" hidden>
+  <div class="modal-box sm" style="text-align:center">
+    <h2>Билет</h2>
+    <div class="ticket-card print-area">
+      <div class="t-title" id="bcName"></div>
+      <div class="t-sub" id="bcInfo"></div>
+      <svg id="bcSvg"></svg>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn primary" id="bcPrint">Печать</button>
+      <button class="btn" id="bcClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- NFC: КОМАНДА ДЛЯ АВТОМАТИЗАЦИИ -->
+<div class="modal" id="nfcModal" hidden>
+  <div class="modal-box">
+    <h2 id="nfcTitle">NFC-карта</h2>
+    <p class="lead">Команда для автоматизации на iPhone. Вставьте её в действие «Получить содержимое URL».</p>
+
+    <div class="connect-grid">
+      <div class="qr-box" id="nfcQr"></div>
+      <div class="small-note big"><b>Быстрая настройка на iPhone</b><br>Наведите камеру iPhone на QR-код и откройте ссылку. Страница покажет кнопки «Скопировать адрес» и «Открыть Команды».</div>
+    </div>
+
+    <div class="lbl">Адрес (метод POST)</div>
+    <div class="copy-row"><input class="field" id="nfcUrl" readonly><button class="btn" id="nfcCopy">Копировать</button></div>
+
+    <div class="lbl">Проверка с компьютера</div>
+    <div class="copy-row"><input class="field" id="nfcCurl" readonly><button class="btn" id="nfcCurlCopy">Копировать</button></div>
+
+    <ol class="howto">
+      <li>Отсканируйте QR-код камерой iPhone и нажмите «Скопировать адрес».</li>
+      <li>На iPhone откройте «Команды» → «Автоматизация» → «+» → <code>NFC</code>.</li>
+      <li>Нажмите «Сканировать» и поднесите эту карту к iPhone, затем «Далее».</li>
+      <li>Выберите «Создать новую команду» и добавьте действие <code>Получить содержимое URL</code>.</li>
+      <li>Вставьте адрес выше, нажмите «Показать больше» и выберите метод <code>POST</code>.</li>
+      <li>По желанию добавьте «Показать результат»: сервер отвечает текстом, например «Добро пожаловать!».</li>
+      <li>В конце выключите «Спрашивать до запуска» и сохраните.</li>
+    </ol>
+
+    <div class="note-box" id="nfcWarn">Ссылка работает как ключ от двери: не показывайте её посторонним. Если ключ утёк, нажмите «Перевыпустить ключ», старая команда перестанет работать.</div>
+    <div class="note-box" id="nfcHttpsWarn" hidden>Этот адрес начинается с https. «Команды» на iPhone не принимают самоподписанный сертификат. Используйте адрес по http (включите NFC_HTTP_PORT) или задайте PUBLIC_URL с настоящим сертификатом.</div>
+
+    <div class="modal-actions">
+      <button class="btn danger sm" id="nfcRegen">Перевыпустить ключ</button>
+      <button class="btn primary" id="nfcClose">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/vendor/jsbarcode/JsBarcode.all.min.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/js/settings.js"></script>
+</body>
+</html>

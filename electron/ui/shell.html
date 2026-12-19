@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Домофон</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="bg"></div>
+<main class="card" id="card">
+
+  <!-- Первый запуск -->
+  <section id="vSetup" hidden>
+    <div class="logo">⌂</div>
+    <h1>Добро пожаловать</h1>
+    <p class="lead">Выберите папку, где программа будет хранить всё своё: базу билетов и карт, настройки, сертификат, журналы и резервные копии. Папку можно будет перенести позже в настройках.</p>
+
+    <div class="opts" id="dirOpts"></div>
+    <div class="pick">
+      <input id="dirInput" type="text" spellcheck="false" placeholder="Или укажите свою папку">
+      <button class="btn" id="dirBrowse" type="button">Обзор…</button>
+    </div>
+    <div class="hint" id="dirHint"></div>
+
+    <h2>Пароль администратора</h2>
+    <div class="pick">
+      <input id="pwInput" type="text" spellcheck="false" autocomplete="off">
+      <button class="btn" id="pwGen" type="button" title="Придумать другой">↻</button>
+    </div>
+    <div class="hint">Этим паролем вы входите в панель. Запишите его — потом его можно сменить в настройках.</div>
+
+    <div class="err" id="setupErr"></div>
+    <button class="btn primary wide" id="setupGo" type="button">Начать работу</button>
+  </section>
+
+  <!-- Запуск -->
+  <section id="vLoad" hidden>
+    <div class="spin"></div>
+    <h1>Запускаю сервер…</h1>
+    <p class="lead" id="loadText">Первый запуск может занять до полуминуты: создаётся сертификат.</p>
+  </section>
+
+  <!-- Ошибка -->
+  <section id="vError" hidden>
+    <div class="logo bad">!</div>
+    <h1 id="errTitle">Не удалось запустить сервер</h1>
+    <p class="lead" id="errText"></p>
+    <pre class="log" id="errLog"></pre>
+    <div class="row">
+      <button class="btn primary" id="errRetry" type="button">Повторить</button>
+      <button class="btn" id="errPort" type="button" hidden>Взять свободный порт</button>
+      <button class="btn" id="errDir" type="button">Сменить папку данных</button>
+      <button class="btn ghost" id="errQuit" type="button">Выйти</button>
+    </div>
+  </section>
+
+</main>
+<script src="shell.js"></script>
+</body>
+</html>

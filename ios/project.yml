@@ -1,0 +1,50 @@
+name: Domofon
+options:
+  bundleIdPrefix: local.domofon
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Domofon:
+    type: application
+    platform: iOS
+    sources:
+      - path: Domofon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.domofon.nfc
+        PRODUCT_NAME: Domofon
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Domofon/Info.plist
+      properties:
+        CFBundleDisplayName: Домофон
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
+        LSRequiresIPhoneOS: true
+        NFCReaderUsageDescription: Приложение читает NFC-метку, когда вы нажимаете «Открыть» или «Добавить карту».
+        NSFaceIDUsageDescription: Подтверждение отпечатком или лицом, чтобы открыть дверь.
+        NSLocalNetworkUsageDescription: Приложению нужен доступ к вашему серверу домофона в локальной сети.
+        com.apple.developer.nfc.readersession.iso7816.select-identifiers: ["D2760000850101"]
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: local.domofon.pair
+            CFBundleURLSchemes: [domofon]
+    entitlements:
+      path: Domofon/Domofon.entitlements
+      properties:
+        com.apple.developer.nfc.readersession.formats: [TAG, NDEF]
