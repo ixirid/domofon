@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/
+.env
+certs/
+build-resources/bin/*
+!build-resources/bin/.gitkeep
