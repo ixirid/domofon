@@ -1,0 +1,67 @@
+name: Сборка приложения для iPhone
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['ios-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Инструменты
+        run: brew install xcodegen ldid
+
+      - name: Создать проект Xcode
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Сборка без подписи
+        working-directory: ios
+        shell: bash
+        run: |
+          set -eo pipefail
+          xcodebuild -project Domofon.xcodeproj -scheme Domofon \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 40
+
+      - name: Собрать ipa
+        working-directory: ios
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Domofon.app
+          test -d "$APP"
+          # 1. Без подписи: для Sideloadly, AltStore и подписи своим сертификатом
+          rm -rf out && mkdir -p out/plain/Payload
+          cp -R "$APP" out/plain/Payload/
+          (cd out/plain && zip -qry ../Domofon-unsigned.ipa Payload)
+          # 2. С правами NFC внутри подписи (псевдоподпись ldid): для TrollStore
+          mkdir -p out/troll/Payload
+          cp -R "$APP" out/troll/Payload/
+          # доступ к связке ключей нужен для ключа отпечатка
+          cp Domofon/Domofon.entitlements out/troll.entitlements
+          /usr/libexec/PlistBuddy -c "Add :application-identifier string local.domofon.nfc" out/troll.entitlements
+          /usr/libexec/PlistBuddy -c "Add :keychain-access-groups array" out/troll.entitlements
+          /usr/libexec/PlistBuddy -c "Add :keychain-access-groups:0 string local.domofon.nfc" out/troll.entitlements
+          ldid -Sout/troll.entitlements out/troll/Payload/Domofon.app/Domofon
+          (cd out/troll && zip -qry ../Domofon-trollstore.ipa Payload)
+          ls -la out/*.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Domofon-iOS
+          path: ios/out/*.ipa
+          if-no-files-found: error
+
+      - name: Выпуск на GitHub (для тегов ios-v*)
+        if: startsWith(github.ref, 'refs/tags/ios-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ios/out/*.ipa

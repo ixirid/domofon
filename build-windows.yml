@@ -1,0 +1,56 @@
+name: Сборка для Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Установка зависимостей
+        run: npm install --no-audit --no-fund
+
+      - name: Проверка синтаксиса
+        shell: bash
+        run: |
+          for f in server.js electron/*.js electron/ui/*.js public/js/*.js; do node --check "$f"; done
+
+      - name: Скачать cloudflared (для публичного https-адреса)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build-resources/bin | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe" -OutFile "build-resources/bin/cloudflared.exe"
+          if ((Get-Item build-resources/bin/cloudflared.exe).Length -lt 1MB) { throw "cloudflared скачался неполностью" }
+
+      - name: Сборка портативного exe
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Проверка результата
+        shell: bash
+        run: ls -la dist/*.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Domofon-portable
+          path: dist/Domofon-portable-*.exe
+          if-no-files-found: error
+
+      - name: Выпуск на GitHub (для тегов v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Domofon-portable-*.exe
